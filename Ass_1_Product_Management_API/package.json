@@ -1,0 +1,12 @@
+{
+  "name": "product-management-api",
+  "version": "1.0.0",
+  "description": "A REST API for managing products with Express.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
