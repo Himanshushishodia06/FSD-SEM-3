@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="A simple, welcoming place to organize and manage your library.">
+    <title>Little Library — Book Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="Little Library home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M6.5 7.5c3.5-.9 6.8-.2 9.5 2v16c-2.7-2.2-6-2.9-9.5-2V7.5Z" />
+                        <path d="M25.5 7.5c-3.5-.9-6.8-.2-9.5 2v16c2.7-2.2 6-2.9 9.5-2V7.5Z" />
+                        <path d="M16 9.5v16" />
+                    </svg>
+                </span>
+                <span>little library<span class="brand-period">.</span></span>
+            </a>
+            <span class="topbar-note"><span class="live-dot"></span> Your personal reading room</span>
+        </header>
+
+        <main>
+            <section class="welcome" aria-labelledby="welcome-title">
+                <div>
+                    <p class="eyebrow">YOUR COLLECTION, IN ONE PLACE</p>
+                    <h1 id="welcome-title">A good book is <span>always close.</span></h1>
+                    <p class="welcome-copy">Keep your shelves in order, track what’s on loan, and make room for your next favorite.</p>
+                </div>
+                <div class="welcome-art" aria-hidden="true">
+                    <span class="art-sun"></span>
+                    <span class="art-book art-book-one"></span>
+                    <span class="art-book art-book-two"></span>
+                    <span class="art-book art-book-three"></span>
+                    <span class="art-leaf art-leaf-one"></span>
+                    <span class="art-leaf art-leaf-two"></span>
+                </div>
+            </section>
+
+            <section class="stats-grid" aria-label="Library overview">
+                <article class="stat-card stat-total">
+                    <span class="stat-icon" aria-hidden="true">▤</span>
+                    <div><p>Total books</p><strong id="total-count">—</strong></div>
+                    <span class="stat-caption">on your shelf</span>
+                </article>
+                <article class="stat-card stat-available">
+                    <span class="stat-icon" aria-hidden="true">✦</span>
+                    <div><p>Available</p><strong id="available-count">—</strong></div>
+                    <span class="stat-caption">ready to read</span>
+                </article>
+                <article class="stat-card stat-issued">
+                    <span class="stat-icon" aria-hidden="true">↗</span>
+                    <div><p>Currently issued</p><strong id="issued-count">—</strong></div>
+                    <span class="stat-caption">out exploring</span>
+                </article>
+            </section>
+
+            <div class="workspace">
+                <section class="panel book-panel" aria-labelledby="books-heading">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">THE BOOKSHELF</p>
+                            <h2 id="books-heading">All books <span id="visible-count" class="count-badge">0</span></h2>
+                        </div>
+                        <span class="shelf-flourish" aria-hidden="true">✳</span>
+                    </div>
+
+                    <div class="filter-row">
+                        <label class="search-box">
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8"></circle><path d="m13.2 13.2 4 4"></path></svg>
+                            <span class="visually-hidden">Search books</span>
+                            <input id="search-input" type="search" placeholder="Search title, author, category..." autocomplete="off">
+                        </label>
+                        <label class="select-wrap">
+                            <span class="visually-hidden">Filter by status</span>
+                            <select id="status-filter">
+                                <option value="all">All statuses</option>
+                                <option value="Available">Available</option>
+                                <option value="Issued">Issued</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div id="book-grid" class="book-grid" aria-live="polite"></div>
+                    <p id="network-message" class="network-message" role="status" hidden></p>
+                </section>
+
+                <aside class="panel form-panel" aria-labelledby="form-heading">
+                    <div class="panel-heading form-heading">
+                        <div>
+                            <p class="eyebrow">GROW YOUR SHELF</p>
+                            <h2 id="form-heading">Add a new book</h2>
+                        </div>
+                        <span class="form-icon" aria-hidden="true">＋</span>
+                    </div>
+                    <p class="form-intro">Every great collection starts with one more story.</p>
+
+                    <form id="book-form">
+                        <label class="field">
+                            <span>Book title <i>*</i></span>
+                            <input id="title" name="title" type="text" placeholder="e.g. The Creative Act" maxlength="120" required>
+                        </label>
+                        <label class="field">
+                            <span>Author <i>*</i></span>
+                            <input id="author" name="author" type="text" placeholder="e.g. Rick Rubin" maxlength="100" required>
+                        </label>
+                        <div class="field-pair">
+                            <label class="field">
+                                <span>Category <i>*</i></span>
+                                <input id="category" name="category" type="text" placeholder="e.g. Art" maxlength="60" required>
+                            </label>
+                            <label class="field year-field">
+                                <span>Year <i>*</i></span>
+                                <input id="year" name="year" type="number" min="0" step="1" placeholder="2024" required>
+                            </label>
+                        </div>
+                        <label class="field">
+                            <span>Availability <i>*</i></span>
+                            <select id="status" name="status" required>
+                                <option value="Available">Available to borrow</option>
+                                <option value="Issued">Currently issued</option>
+                            </select>
+                        </label>
+
+                        <div class="form-actions">
+                            <button id="submit-button" class="button button-primary" type="submit">
+                                <span id="submit-label">Add to my shelf</span>
+                                <span aria-hidden="true">↗</span>
+                            </button>
+                            <button id="cancel-edit" class="button button-quiet" type="button" hidden>Cancel edit</button>
+                        </div>
+                        <p class="required-note"><i>*</i> All fields are required</p>
+                    </form>
+                </aside>
+            </div>
+
+            <footer class="page-footer">
+                <span>Made for the love of a well-loved book.</span>
+                <span>Little Library <span class="brand-period">✳</span></span>
+            </footer>
+        </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
