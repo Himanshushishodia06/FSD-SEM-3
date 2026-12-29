@@ -1,0 +1,9 @@
+{
+  "name": "ass-3-static-custom-header-server",
+  "version": "1.0.0",
+  "description": "A Node.js HTTP server demonstrating text, HTML, JSON, and custom headers",
+  "main": "Ass_3_server.js",
+  "scripts": {
+    "start": "node Ass_3_server.js"
+  }
+}
