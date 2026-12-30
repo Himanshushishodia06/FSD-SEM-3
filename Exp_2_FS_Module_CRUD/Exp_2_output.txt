@@ -1,0 +1,8 @@
+Create: sample.txt created.
+Read: This is the initial content.
+Update: appended new content.
+Updated content:
+This is the initial content.
+This content was appended.
+Delete: sample.txt deleted.
+Verify: sample.txt no longer exists.

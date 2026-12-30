@@ -1,0 +1,10 @@
+{
+  "name": "exp-2-fs-module-crud",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Experiment 2: CRUD operations using the Node.js fs module",
+  "main": "Exp_2_fs_crud.js",
+  "scripts": {
+    "start": "node Exp_2_fs_crud.js"
+  }
+}
