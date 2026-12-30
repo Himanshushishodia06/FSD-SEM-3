@@ -1,0 +1,22 @@
+Server listening at http://localhost:3000
+--- POST /students ---
+{"name":"Experiment 9 Test","age":20,"course":"REST API","email":"exp9-test-20261230@example.com","_id":"6b34914b655afa3f19e27328","__v":0}
+HTTP_STATUS:201
+--- GET /students ---
+[{"_id":"student-001","name":"Aarav Sharma","age":21,"course":"Computer Science","email":"aarav@example.com"},{"_id":"student-002","name":"Diya Patel","age":22,"course":"Data Science","email":"diya@example.com"},{"_id":"student-003","name":"Kabir Singh","age":20,"course":"Mathematics","email":"kabir@example.com"},{"_id":"student-004","name":"Meera Rao","age":24,"course":"Cybersecurity","email":"meera@example.com"},{"_id":"6b34914b655afa3f19e27328","name":"Experiment 9 Test","age":20,"course":"REST API","email":"exp9-test-20261230@example.com","__v":0}]
+HTTP_STATUS:200
+--- PUT /students/{id} ---
+{"_id":"6b34914b655afa3f19e27328","name":"Experiment 9 Test","age":21,"course":"Updated REST API","email":"exp9-test-20261230@example.com","__v":0}
+HTTP_STATUS:200
+--- POST /students (duplicate email) ---
+{"error":"A student with this email already exists"}
+HTTP_STATUS:400
+--- DELETE /students/{id} ---
+{"message":"Student deleted successfully","student":{"_id":"6b34914b655afa3f19e27328","name":"Experiment 9 Test","age":21,"course":"Updated REST API","email":"exp9-test-20261230@example.com","__v":0}}
+HTTP_STATUS:200
+--- PUT /students/not-an-objectid ---
+{"error":"Invalid student ID"}
+HTTP_STATUS:400
+--- DELETE /students/{missing-id} ---
+{"error":"Student not found"}
+HTTP_STATUS:404

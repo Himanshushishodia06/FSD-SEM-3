@@ -1,0 +1,15 @@
+{
+  "name": "exp-9-express-mongodb-student-rest-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Experiment 9: Student CRUD REST API with Express and Mongoose",
+  "main": "Exp_9_server.js",
+  "scripts": {
+    "start": "node Exp_9_server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.2.1",
+    "mongoose": "^9.14.1"
+  }
+}
