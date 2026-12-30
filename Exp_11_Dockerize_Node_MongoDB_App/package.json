@@ -1,0 +1,15 @@
+{
+  "name": "exp-11-dockerize-node-mongodb-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Experiment 11: Dockerized Express and MongoDB student API",
+  "main": "Exp_11_server.js",
+  "scripts": {
+    "start": "node Exp_11_server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.2.1",
+    "mongoose": "^9.14.1"
+  }
+}

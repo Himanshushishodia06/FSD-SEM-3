@@ -1,0 +1,40 @@
+Experiment 11 Docker verification
+
+Docker availability check (actual):
+Command: docker version --format '{{.Client.Version}}|{{.Server.Version}}'
+Output: docker executable not found.
+Result: Docker build, image listing, container startup, and container curl tests were not run because Docker is unavailable in this environment.
+
+Commands to run when Docker is available (from this directory):
+docker build -t exp11-node-mongo-app .
+docker images exp11-node-mongo-app
+docker compose up -d --build
+docker ps
+curl http://localhost:3000
+curl http://localhost:3000/students
+docker compose down
+
+Expected successful verification (not run here):
+
+docker build -t exp11-node-mongo-app .
+Expected: build completes successfully and tags exp11-node-mongo-app:latest. BuildKit progress, image digest, and layer details vary by Docker version and host.
+
+docker images exp11-node-mongo-app
+Expected columns: REPOSITORY, TAG, IMAGE ID, CREATED, SIZE; one image row for exp11-node-mongo-app with tag latest. ID, timestamp, and size depend on the built image.
+
+docker compose up -d --build
+Expected: Compose builds exp11-node-mongo-app and starts app and mongo services; both containers report running. Compose progress and generated container names vary.
+
+docker ps
+Expected: running app and mongo containers; the app publishes host port 3000 to container port 3000. Container IDs and names vary.
+
+curl http://localhost:3000
+Expected exact body:
+{"message":"Experiment 11 Node.js + MongoDB API is running."}
+
+curl http://localhost:3000/students
+Expected exact body for a new MongoDB volume:
+[]
+
+docker compose down
+Expected: both containers are stopped and removed. The mongo_data volume remains unless `docker compose down -v` is used.
