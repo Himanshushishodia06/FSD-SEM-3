@@ -1,0 +1,109 @@
+Connected to studentDB.students.
+Cleared existing student records.
+
+1. INSERT:
+Inserted 5 student records.
+[
+  {
+    "_id": "student-001",
+    "name": "Aarav Sharma",
+    "age": 19,
+    "course": "Computer Science",
+    "email": "aarav@example.com"
+  },
+  {
+    "_id": "student-002",
+    "name": "Diya Patel",
+    "age": 22,
+    "course": "Data Science",
+    "email": "diya@example.com"
+  },
+  {
+    "_id": "student-003",
+    "name": "Kabir Singh",
+    "age": 20,
+    "course": "Mathematics",
+    "email": "kabir@example.com"
+  },
+  {
+    "_id": "student-004",
+    "name": "Meera Rao",
+    "age": 24,
+    "course": "Cybersecurity",
+    "email": "meera@example.com"
+  },
+  {
+    "_id": "student-005",
+    "name": "Rohan Gupta",
+    "age": 18,
+    "course": "Graphic Design",
+    "email": "rohan@example.com"
+  }
+]
+
+2. FIND students older than 20:
+[
+  {
+    "_id": "student-002",
+    "name": "Diya Patel",
+    "age": 22,
+    "course": "Data Science",
+    "email": "diya@example.com"
+  },
+  {
+    "_id": "student-004",
+    "name": "Meera Rao",
+    "age": 24,
+    "course": "Cybersecurity",
+    "email": "meera@example.com"
+  }
+]
+
+3. UPDATE student-001 age using $set:
+{
+  "matchedCount": 1,
+  "modifiedCount": 1,
+  "student": {
+    "_id": "student-001",
+    "name": "Aarav Sharma",
+    "age": 21,
+    "course": "Computer Science",
+    "email": "aarav@example.com"
+  }
+}
+
+4. DELETE student-005:
+Deleted 1 student record.
+
+Final documents in studentDB.students:
+[
+  {
+    "_id": "student-001",
+    "name": "Aarav Sharma",
+    "age": 21,
+    "course": "Computer Science",
+    "email": "aarav@example.com"
+  },
+  {
+    "_id": "student-002",
+    "name": "Diya Patel",
+    "age": 22,
+    "course": "Data Science",
+    "email": "diya@example.com"
+  },
+  {
+    "_id": "student-003",
+    "name": "Kabir Singh",
+    "age": 20,
+    "course": "Mathematics",
+    "email": "kabir@example.com"
+  },
+  {
+    "_id": "student-004",
+    "name": "Meera Rao",
+    "age": 24,
+    "course": "Cybersecurity",
+    "email": "meera@example.com"
+  }
+]
+MongoDB connection closed.
