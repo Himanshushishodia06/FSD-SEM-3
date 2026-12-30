@@ -1,0 +1,15 @@
+{
+  "name": "exp-4-basic-graphql-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Experiment 4: Basic GraphQL API with Express",
+  "main": "Exp_4_graphql_server.js",
+  "scripts": {
+    "start": "node Exp_4_graphql_server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "express-graphql": "^0.12.0",
+    "graphql": "^15.10.3"
+  }
+}

@@ -1,0 +1,11 @@
+GraphQL server running at http://localhost:3000/graphql
+--- hello ---
+{"data":{"hello":"Hello, GraphQL World!"}}
+--- greet ---
+{"data":{"greet":"Hello, Ada!"}}
+--- students ---
+{"data":{"students":[{"id":"1","name":"Alice","course":"Computer Science"},{"id":"2","name":"Bob","course":"Mathematics"}]}}
+--- addStudent ---
+{"data":{"addStudent":{"id":"3","name":"Charlie","course":"Physics"}}}
+--- students after addStudent ---
+{"data":{"students":[{"id":"1","name":"Alice","course":"Computer Science"},{"id":"2","name":"Bob","course":"Mathematics"},{"id":"3","name":"Charlie","course":"Physics"}]}}
