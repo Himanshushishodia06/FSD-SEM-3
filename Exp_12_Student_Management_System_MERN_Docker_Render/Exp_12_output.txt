@@ -1,0 +1,79 @@
+Experiment 12 terminal verification
+
+Docker availability check (actual):
+Command: docker version --format '{{.Client.Version}}|{{.Server.Version}}'
+Output: docker executable not found.
+Docker image build/run was not possible in this environment.
+
+Backend dependency install (actual):
+Command: cd backend; npm install
+Output:
+added 89 packages, and audited 90 packages in 3s
+34 packages are looking for funding
+run `npm fund` for details
+found 0 vulnerabilities
+
+Frontend dependency install (actual):
+Command: cd frontend; npm install
+Output:
+added 17 packages, and audited 18 packages in 13s
+5 packages are looking for funding
+run `npm fund` for details
+found 0 vulnerabilities
+
+Frontend production build (actual):
+Command: cd frontend; npm run build
+Output:
+> exp-12-student-management-frontend@1.0.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 24 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.55 kB │ gzip:  0.33 kB
+dist/assets/index-W-XH4PxD.css    8.15 kB │ gzip:  2.45 kB
+dist/assets/index-_W-NjpBp.js   230.50 kB │ gzip: 71.62 kB
+✓ built in 774ms
+
+Local backend + MongoDB smoke test (actual; Docker was not involved):
+GET /:
+HTTP_STATUS:200 CONTENT_TYPE:text/html; charset=utf-8
+
+GET /api/students before test:
+[{"_id":"student-001","name":"Aarav Sharma","age":21,"course":"Computer Science","email":"aarav@example.com"},{"_id":"student-002","name":"Diya Patel","age":22,"course":"Data Science","email":"diya@example.com"},{"_id":"student-003","name":"Kabir Singh","age":20,"course":"Mathematics","email":"kabir@example.com"},{"_id":"student-004","name":"Meera Rao","age":24,"course":"Cybersecurity","email":"meera@example.com"}]
+HTTP_STATUS:200
+
+POST /api/students:
+{"name":"Exp12 Verification Student","email":"exp12-verification-20261230@example.com","age":21,"course":"Docker Test","rollNumber":"EXP12-VERIFY-2026","_id":"6b350299964b1772db2d0d48","createdAt":"2026-12-30T13:09:45.067Z","updatedAt":"2026-12-30T13:09:45.067Z","__v":0}
+HTTP_STATUS:201
+
+GET /api/students after create:
+[{"_id":"6b350299964b1772db2d0d48","name":"Exp12 Verification Student","email":"exp12-verification-20261230@example.com","age":21,"course":"Docker Test","rollNumber":"EXP12-VERIFY-2026","createdAt":"2026-12-30T13:09:45.067Z","updatedAt":"2026-12-30T13:09:45.067Z","__v":0},{"_id":"student-001","name":"Aarav Sharma","age":21,"course":"Computer Science","email":"aarav@example.com"},{"_id":"student-002","name":"Diya Patel","age":22,"course":"Data Science","email":"diya@example.com"},{"_id":"student-003","name":"Kabir Singh","age":20,"course":"Mathematics","email":"kabir@example.com"},{"_id":"student-004","name":"Meera Rao","age":24,"course":"Cybersecurity","email":"meera@example.com"}]
+HTTP_STATUS:200
+
+PUT /api/students/6b350299964b1772db2d0d48:
+{"_id":"6b350299964b1772db2d0d48","name":"Exp12 Verification Student","email":"exp12-verification-20261230@example.com","age":21,"course":"Updated Docker Test","rollNumber":"EXP12-VERIFY-2026","createdAt":"2026-12-30T13:09:45.067Z","updatedAt":"2026-12-30T13:09:45.172Z","__v":0}
+HTTP_STATUS:200
+
+DELETE /api/students/6b350299964b1772db2d0d48:
+{"message":"Student deleted successfully","student":{"_id":"6b350299964b1772db2d0d48","name":"Exp12 Verification Student","email":"exp12-verification-20261230@example.com","age":21,"course":"Updated Docker Test","rollNumber":"EXP12-VERIFY-2026","createdAt":"2026-12-30T13:09:45.067Z","updatedAt":"2026-12-30T13:09:45.172Z","__v":0}}
+HTTP_STATUS:200
+
+Docker commands (not run because Docker executable is unavailable):
+docker build -t exp12-sms-app .
+docker images exp12-sms-app
+docker compose up --build
+docker ps
+curl http://localhost:3000
+docker compose down
+
+Expected Docker verification when run on a Docker-enabled machine (output details such as image ID, layer progress, timestamps, and container IDs vary):
+- docker build completes and tags exp12-sms-app:latest.
+- docker images exp12-sms-app displays the exp12-sms-app repository and latest tag.
+- docker compose up --build builds the app and starts app and mongo services.
+- docker ps lists the running app and mongo containers; the app publishes port 3000.
+- curl http://localhost:3000 returns the built React app as HTML (`Content-Type: text/html; charset=utf-8`, title `Student Management System`).
+- curl http://localhost:3000/api/students returns a JSON array (empty on a new database).
+- docker compose down stops and removes the containers while retaining mongo_data.
