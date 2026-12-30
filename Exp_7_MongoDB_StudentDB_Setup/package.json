@@ -1,0 +1,14 @@
+{
+  "name": "exp-7-mongodb-studentdb-setup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Experiment 7: Create and verify studentDB.students",
+  "main": "Exp_7_setup_studentDB.js",
+  "scripts": {
+    "start": "node Exp_7_setup_studentDB.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "mongodb": "^7.9.0"
+  }
+}

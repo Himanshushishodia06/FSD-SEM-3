@@ -1,0 +1,9 @@
+Connected to MongoDB.
+Selected database "studentDB".
+Collection "students" already exists.
+Collections in "studentDB":
+[
+  "students"
+]
+Verified database "studentDB" and collection "students".
+MongoDB connection closed.
