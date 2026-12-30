@@ -1,0 +1,11 @@
+Server listening at http://localhost:3000
+HTTP/1.1 200 OK
+Content-Type: text/plain
+X-Custom-Header: Experiment-3-HTTP-Server
+Cache-Control: no-cache
+Date: Wed, 30 Dec 2026 04:41:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+Hello World

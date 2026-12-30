@@ -1,0 +1,10 @@
+{
+  "name": "exp-3-basic-http-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Experiment 3: Basic HTTP server using Node.js built-in modules",
+  "main": "Exp_3_http_server.js",
+  "scripts": {
+    "start": "node Exp_3_http_server.js"
+  }
+}
