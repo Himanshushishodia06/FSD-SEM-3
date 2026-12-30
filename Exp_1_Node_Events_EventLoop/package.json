@@ -1,0 +1,11 @@
+{
+  "name": "exp-1-node-events-event-loop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Experiment 1: Node.js Events and Event Loop",
+  "scripts": {
+    "task1": "node Exp_1_task1_custom_event_emitter.js",
+    "task2": "node Exp_1_task2_dom_like_events.js",
+    "task3": "node Exp_1_task3_event_loop_visualization.js"
+  }
+}

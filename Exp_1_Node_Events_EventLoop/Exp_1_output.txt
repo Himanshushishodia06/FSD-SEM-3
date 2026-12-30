@@ -1,0 +1,20 @@
+--- Task 1 ---
+Hello, Himanshu! Welcome to the Node.js Events experiment.
+The application is exiting cleanly.
+--- Task 2 ---
+Save button clicked.
+Pointer hovering over the Save button.
+Click listener removed; dispatching click again.
+Form submitted by Himanshu.
+--- Task 3 ---
+Synchronous: script start
+Synchronous: script end
+process.nextTick: top level
+Promise.then: top level
+setTimeout: top level
+setImmediate: top level
+I/O callback: fs.readFile
+process.nextTick: inside I/O callback
+Promise.then: inside I/O callback
+setImmediate: inside I/O callback
+setTimeout: inside I/O callback
