@@ -1,0 +1,13 @@
+{
+  "name": "exp-5-crud-routes-nodejs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Experiment 5: CRUD routes using Node.js and Express",
+  "main": "Exp_5_crud_routes.js",
+  "scripts": {
+    "start": "node Exp_5_crud_routes.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
