@@ -1,0 +1,13 @@
+{
+  "name": "exp-6-express-html-fs-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Experiment 6: Serve HTML pages with Express and fs",
+  "main": "Exp_6_server.js",
+  "scripts": {
+    "start": "node Exp_6_server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
